@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💖 One Last Time 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff6a88, #ff99ac, #fad0c4, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .container {
+            margin-top: 80px;
+            position: relative;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            font-size: 50px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        p {
+            font-size: 22px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        #yes {
+            background: #00ffcc;
+        }
+
+        #yes:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px #00ffcc;
+        }
+
+        #no {
+            background: #ff4d6d;
+            position: absolute;
+        }
+
+        img {
+            width: 220px;
+            margin-top: 20px;
+            display: none;
+            border-radius: 20px;
+            animation: pop 0.8s ease;
+        }
+
+        @keyframes pop {
+            from {transform: scale(0);}
+            to {transform: scale(1);}
+        }
+
+        #message {
+            font-size: 26px;
+            margin-top: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💘 One Last Time 💘</h1>
+    <p>🙏 Yochne madu Priya Shetty...</p>
+    <p>💔 Will you give me one last chance?</p>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😢</button>
+
+    <div id="message"></div>
+    <img id="loveImg" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+    function yesClick() {
+        document.getElementById("message").innerText = "😍 I knew it! You are mine 💖🔥";
+        document.getElementById("loveImg").style.display = "block";
+        burstHearts();
+    }
+
+    function moveNo() {
+        let btn = document.getElementById("no");
+        let x = Math.random() * window.innerWidth - 100;
+        let y = Math.random() * window.innerHeight - 50;
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let hearts = [];
+
+    function burstHearts() {
+        for (let i = 0; i < 80; i++) {
+            hearts.push({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                size: Math.random() * 6 + 2,
+                speedX: (Math.random() - 0.5) * 6,
+                speedY: (Math.random() - 0.5) * 6
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        hearts.forEach((h, i) => {
+            h.x += h.speedX;
+            h.y += h.speedY;
+
+            ctx.fillStyle = "red";
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, h.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (h.size > 0.2) h.size -= 0.05;
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
